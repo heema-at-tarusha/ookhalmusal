@@ -23,4 +23,4 @@ Online payment, customer accounts, event dates and stock. These belong to the or
 ## Open questions
 
 - Should packs show a price?
-- Final wording for What we stand for, About us and Our journey. The current text is a placeholder.
+- Final wording for What we stand for, About us and Our journey. The introductions of Heema and Shikha in About us are final. The rest is a placeholder.
