@@ -26,7 +26,7 @@ In GitHub, signed in as the repository owner, under Settings, Secrets and variab
 2. Add the variable `FTP_SERVER_DIR` with the value `./`, because the new account starts inside `public_html`.
 3. At launch, add the variable `DEPLOY_ENABLED` with the value `true`.
 
-To protect `main`, the owner also adds a ruleset that requires a pull request and the check "Specs, links and browser tests".
+To protect `main`, follow [spec 004](../004-release-checks/design.md).
 
 ## Decisions
 

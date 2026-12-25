@@ -11,15 +11,17 @@ The website for [ookhalmusal.com](https://ookhalmusal.com), built spec first.
 
 ## Run it
 
-You need Node 22 or newer.
+You need Node 22.22 or newer.
 
 ```sh
 npm ci
 npm run serve         # preview at http://localhost:4173
-npm run check         # specs, links, image sizes, settings
+npm run check         # specs, HTML, links, sizes, settings, secrets
+npm run test:checks   # tests of the checks themselves
 npx playwright install chromium   # once, before the first test run
-npm test              # browser tests on phone and desktop sizes
+npm test              # browser and accessibility tests on phone and desktop sizes
 npm run check:launch  # what is still missing before going live
+npm run check:live    # compares ookhalmusal.com with this version
 ```
 
 ## Settings

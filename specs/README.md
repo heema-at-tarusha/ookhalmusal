@@ -14,5 +14,6 @@ Each feature has a folder with four files, written in this order:
 | [001 Landing page](001-landing-page/requirements.md) | Built, waiting for the order number |
 | [002 Hosting and domain](002-hosting-and-domain/requirements.md) | Hostinger chosen, waiting for the account setup |
 | [003 Analytics](003-analytics/requirements.md) | Built, waiting for the measurement ID |
+| [004 Release checks](004-release-checks/requirements.md) | Built, waiting for the rule that protects `main` |
 
-To start a new one, copy `_template/` to the next number. `npm run check` fails if a folder is missing one of the four files.
+To start a new one, copy `_template/` to the next number. `npm run check` fails if one of the four files is missing, or if a requirement has no task or measurement.

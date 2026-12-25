@@ -9,7 +9,7 @@ Spec first: no change to `site/` without a spec that covers it.
 
 Rules:
 
-- All changes reach `main` through a pull request with passing checks (`npm run check` and `npm test`).
+- All changes reach `main` through a pull request with passing checks (`npm run check`, `npm run test:checks` and `npm test`). A pull request that changes `site/` names its spec in the description.
 - `site/` is plain HTML, CSS and JavaScript with no build step.
 - The look follows the approved Spice counter design. Changes to colours, fonts, logo or layout need Shaillesh's or Heema's approval.
 - Never send a visitor's name, phone number or society to analytics.

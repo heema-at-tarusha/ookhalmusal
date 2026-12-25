@@ -89,3 +89,12 @@ test('analytics records spices and orders but no personal details', async ({ pag
   expect(log).toContain('generate_lead');
   for (const personal of ['Test Society', 'Test Person', '9000000000']) expect(log).not.toContain(personal);
 });
+
+test('page opens without script errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await open(page);
+  await fillOrder(page);
+  expect(errors).toEqual([]);
+});
