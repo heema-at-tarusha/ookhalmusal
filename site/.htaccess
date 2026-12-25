@@ -1,0 +1,4 @@
+# Hostinger reads this file. It sends www to the main address (specs/002-hosting-and-domain, R1).
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.ookhalmusal\.com$ [NC]
+RewriteRule ^ https://ookhalmusal.com%{REQUEST_URI} [R=301,L]
