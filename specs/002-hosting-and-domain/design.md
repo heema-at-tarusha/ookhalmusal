@@ -1,6 +1,6 @@
 # 002 Hosting and domain: design
 
-## Approach (recommended, waiting for a decision)
+## Approach (Hostinger chosen by Shaillesh, 25 December 2026)
 
 Host on Hostinger, where the domain already is.
 
@@ -12,18 +12,18 @@ pull request -> checks -> merge to main -> launch check and tests -> encrypted F
 
 ## Setup
 
-In Hostinger (hPanel):
+In Hostinger, signed in as the account owner. Collaborators cannot create the website.
 
-1. Add a web hosting plan if there is none, and add ookhalmusal.com to it as a website. This replaces the parked page.
-2. Back up anything already in `public_html`.
-3. Turn on the SSL certificate and Force HTTPS.
-4. Create an FTP account. Note its host, username, password and starting folder.
+1. Under Billing, check for a web hosting plan. If there is none, buy the smallest one that hosts one website.
+2. Under Websites, choose Add website, I need a new site, PHP/HTML website. Enter `ookhalmusal.com` and choose Start empty. This replaces the parked page.
+3. On the website's dashboard, turn on SSL and Force HTTPS.
+4. Under Files, FTP Accounts, create a new account for GitHub, limited to this site's `public_html`. Do not use the main account, which can reach every site on the plan.
 5. Leave the MX and TXT records alone. They carry email.
 
 In GitHub, signed in as the repository owner, under Settings, Secrets and variables, Actions:
 
 1. Add the secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. Never send these in a chat or commit them.
-2. If the FTP account starts inside `public_html`, add the variable `FTP_SERVER_DIR` with the value `./`.
+2. Add the variable `FTP_SERVER_DIR` with the value `./`, because the new account starts inside `public_html`.
 3. At launch, add the variable `DEPLOY_ENABLED` with the value `true`.
 
 To protect `main`, the owner also adds a ruleset that requires a pull request and the check "Specs, links and browser tests".
@@ -42,4 +42,4 @@ The site is plain files, so moving hosts later means changing `deploy.yml` and t
 
 ## Privacy and security
 
-FTP details live only in GitHub Actions secrets. The upload action is pinned to an exact version, because it receives the password.
+FTP details live only in GitHub Actions secrets. The upload uses encrypted FTP (FTPS). Hostinger's guide does not mention FTPS, so the first run must confirm it. If it is refused, switch to SFTP rather than plain FTP. The upload action is pinned to an exact version, because it receives the password.
