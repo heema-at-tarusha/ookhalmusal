@@ -20,7 +20,8 @@ async function open(page, settings = {}) {
 async function fillOrder(page) {
   await page.getByRole('button', { name: 'Add a pack of Haldi' }).click();
   await page.getByRole('button', { name: 'Add a pack of Haldi' }).click();
-  await page.getByText('Coarse', { exact: true }).click();
+  await page.getByRole('group', { name: 'Grind for Haldi' }).getByText('Coarse').click();
+  await page.getByRole('button', { name: 'Add a pack of Elaichi' }).click();
   await page.getByLabel('Your society').fill('Test Society');
   await page.getByLabel('Your name').fill('Test Person');
   await page.getByLabel('Phone number').fill('9000000000');
@@ -47,11 +48,19 @@ test('order needs a spice, a society, a name and a phone number', async ({ page 
   await expect(page.getByText('Tell us your society.')).toBeVisible();
 });
 
+test('changing one grind updates the basket and leaves other spices alone', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Add a pack of Haldi' }).click();
+  await page.getByRole('button', { name: 'Add a pack of Dalchini' }).click();
+  await page.getByRole('group', { name: 'Grind for Dalchini' }).getByText('Medium').click();
+  await expect(page.locator('.basket li')).toHaveText(['Haldi, fine1 pack', 'Dalchini, medium1 pack']);
+});
+
 test('without a WhatsApp number the order is only previewed', async ({ page }) => {
   await open(page);
   await fillOrder(page);
-  await expect(page.locator('.sent')).toContainText('Haldi: 2 packs');
-  await expect(page.locator('.sent')).toContainText('Grind: Coarse');
+  await expect(page.locator('.sent')).toContainText('- Haldi: 2 packs, coarse grind');
+  await expect(page.locator('.sent')).toContainText('- Elaichi: 1 pack, fine grind');
   await expect(page).toHaveURL('/');
 });
 
@@ -59,7 +68,7 @@ test('with a WhatsApp number the order opens WhatsApp', async ({ page }) => {
   await open(page, { orderWhatsApp: '910000000000' });
   await fillOrder(page);
   await page.waitForURL(/^https:\/\/wa\.me\/910000000000\?text=/);
-  expect(new URL(page.url()).searchParams.get('text')).toContain('- Haldi: 2 packs');
+  expect(new URL(page.url()).searchParams.get('text')).toContain('- Haldi: 2 packs, coarse grind');
 });
 
 test('no analytics loads without a measurement ID', async ({ page }) => {
