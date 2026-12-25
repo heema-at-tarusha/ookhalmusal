@@ -5,6 +5,7 @@
   const packs = (n) => n + (n === 1 ? ' pack' : ' packs');
 
   const cart = new Map();
+  const grindOf = (name) => $(`.item[data-n="${name}"] input:checked`).value;
   const bar = $('.bar');
   const basket = $('.basket');
   const msg = $('.msg');
@@ -21,7 +22,7 @@
       const row = document.createElement('li');
       const label = document.createElement('span');
       const amount = document.createElement('strong');
-      label.textContent = name;
+      label.textContent = name + ', ' + grindOf(name).toLowerCase();
       amount.textContent = packs(count);
       row.append(label, amount);
       basket.append(row);
@@ -61,6 +62,8 @@
       set((cart.get(name) || 0) + 1);
       window.track('add_to_cart', { items: [{ item_name: name, quantity: 1 }] });
     });
+    // Changing the grind redraws the basket and clears an old preview.
+    item.querySelector('.gr').addEventListener('change', () => set(cart.get(name) || 0));
     box.querySelector('.dn').addEventListener('click', () => {
       set(cart.get(name) - 1);
       if (!cart.get(name)) up.focus();
@@ -84,8 +87,7 @@
 
     const text = [
       'Hello Ookhal Musal, I would like to order:',
-      ...[...cart].map(([name, count]) => '- ' + name + ': ' + packs(count)),
-      'Grind: ' + $('[name=g]:checked').value,
+      ...[...cart].map(([name, count]) => '- ' + name + ': ' + packs(count) + ', ' + grindOf(name).toLowerCase() + ' grind'),
       'Society: ' + value('so'),
       'Name: ' + value('nm'),
       'Phone: ' + value('ph'),

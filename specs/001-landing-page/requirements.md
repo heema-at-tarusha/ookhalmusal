@@ -8,7 +8,7 @@ A resident of a gated society sees fresh masala, wants it, and sends an order fr
 
 - **R1** The page follows the approved Spice counter design, with photos of real spices.
 - **R2** A visitor can add packs of six spices: haldi, lal mirch, garam masala, kali mirch, elaichi and dalchini.
-- **R3** A visitor can choose a fine, medium or coarse grind.
+- **R3** A visitor can choose a fine, medium or coarse grind for each spice. It starts on fine, and the order lists the grind next to each spice.
 - **R4** An order needs at least one spice, a society, a name and a phone number of at least 10 digits. The page says what is missing.
 - **R5** Sending the order opens WhatsApp with the order written out, addressed to Ookhal Musal.
 - **R6** Until the order number is set, the page says that ordering is not live and shows the message instead.
@@ -23,4 +23,4 @@ Online payment, customer accounts, event dates and stock. These belong to the or
 ## Open questions
 
 - Should packs show a price?
-- Final wording for What we stand for, About us and Our journey. The current text is a placeholder.
+- Final wording for What we stand for, About us and Our journey. The introductions of Heema and Shikha in About us are final. The rest is a placeholder.

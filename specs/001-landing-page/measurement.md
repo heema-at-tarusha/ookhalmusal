@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Heading, photos and screen fit on phone and desktop | R1, R7 | `npm test` |
 | Missing details are asked for | R4 | `npm test` |
-| WhatsApp message has the spices, packs and grind | R2, R3, R5 | `npm test` |
+| WhatsApp message has each spice with its packs and grind | R2, R3, R5 | `npm test` |
 | No number set means preview only | R6 | `npm test` |
 | Wording and claims read by Shaillesh or Heema | R8 | By hand |
 
