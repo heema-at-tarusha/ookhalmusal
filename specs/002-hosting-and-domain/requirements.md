@@ -17,11 +17,10 @@ Anyone who types ookhalmusal.com sees the landing page, and an approved change o
 ## Where things stand (checked 25 December 2026)
 
 - The domain works: it is registered at Hostinger until 20 November 2027, and both names answer over HTTPS.
-- It shows Hostinger's parked page, so no website is connected yet.
+- An empty website has been created for it on an existing Hostinger plan, so it shows "403 Forbidden" until the first upload.
 - Mail records point to Hostinger.
 - The three earlier deploy runs failed because the FTP login was never added to GitHub.
 
 ## Open questions
 
-- Is there already a Hostinger hosting plan, or only the domain?
 - Does anyone use email on the domain yet?

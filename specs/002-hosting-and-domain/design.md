@@ -14,11 +14,13 @@ pull request -> checks -> merge to main -> launch check and tests -> encrypted F
 
 In Hostinger, signed in as the account owner. Collaborators cannot create the website.
 
-1. Under Billing, check for a web hosting plan. If there is none, buy the smallest one that hosts one website.
+1. Use the hosting plan that is already there. It allows more than one website.
 2. Under Websites, choose Add website, I need a new site, PHP/HTML website. Enter `ookhalmusal.com` and choose Start empty. This replaces the parked page.
 3. On the website's dashboard, turn on SSL and Force HTTPS.
 4. Under Files, FTP Accounts, create a new account for GitHub, limited to this site's `public_html`. Do not use the main account, which can reach every site on the plan.
 5. Leave the MX and TXT records alone. They carry email.
+
+`site/.htaccess` sends `www` to the main address. Hostinger does not do this by itself.
 
 In GitHub, signed in as the repository owner, under Settings, Secrets and variables, Actions:
 
