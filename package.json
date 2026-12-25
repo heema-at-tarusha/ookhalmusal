@@ -10,6 +10,7 @@
     "check:launch": "node scripts/check.mjs --launch",
     "check:pr": "node scripts/check-pr.mjs",
     "check:live": "node scripts/check-live.mjs",
+    "deploy": "node scripts/deploy.mjs",
     "test": "playwright test",
     "test:checks": "node --test scripts/checks.test.mjs",
     "serve": "node scripts/serve.mjs"
@@ -17,6 +18,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.63.0",
+    "basic-ftp": "6.2.6",
     "html-validate": "11.30.0"
   }
 }

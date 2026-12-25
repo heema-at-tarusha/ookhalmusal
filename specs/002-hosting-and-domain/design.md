@@ -12,17 +12,17 @@ pull request -> checks -> merge to main -> launch check and tests -> encrypted F
 
 ## Setup
 
-In Hostinger, signed in as the account owner. Collaborators cannot create the website.
+In Hostinger, signed in as the account owner. Collaborators cannot create the website, but can do the FTP step if the hosting plan is shared with them.
 
 1. Use the hosting plan that is already there. It allows more than one website.
 2. Under Websites, choose Add website, I need a new site, PHP/HTML website. Enter `ookhalmusal.com` and choose Start empty. This replaces the parked page.
 3. On the website's dashboard, turn on SSL and Force HTTPS.
-4. Under Files, FTP Accounts, create a new account for GitHub, limited to this site's `public_html`. Do not use the main account, which can reach every site on the plan.
+4. Under FTP Access, FTP Accounts, create a new account for GitHub, limited to this site's `public_html`. Do not use the main account, which can reach every site on the plan.
 5. Leave the MX and TXT records alone. They carry email.
 
 `site/.htaccess` sends `www` to the main address. Hostinger does not do this by itself.
 
-In GitHub, signed in as the repository owner, under Settings, Secrets and variables, Actions:
+In GitHub, under Settings, Secrets and variables, Actions:
 
 1. Add the secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. Never send these in a chat or commit them.
 2. Add the variable `FTP_SERVER_DIR` with the value `./`, because the new account starts inside `public_html`.
@@ -40,8 +40,12 @@ To protect `main`, follow [spec 004](../004-release-checks/design.md).
 | AWS | Suits the later ordering app | More to set up and run for a single page |
 | GitHub Pages | Free | GitHub's rules do not allow it for running an online business |
 
-The site is plain files, so moving hosts later means changing `deploy.yml` and the DNS records, not the page.
+The site is plain files, so moving hosts later means changing `deploy.yml`, `deploy.mjs` and the DNS records, not the page.
 
 ## Privacy and security
 
-FTP details live only in GitHub Actions secrets. The upload uses encrypted FTP (FTPS). Hostinger's guide does not mention FTPS, so the first run must confirm it. If it is refused, switch to SFTP rather than plain FTP. The upload action is pinned to an exact version, because it receives the password.
+FTP details live only in GitHub Actions secrets. The upload uses encrypted FTP (FTPS). Hostinger accepts it. The connection is encrypted, but the server's certificate is not checked, because we reach the server by its IP address.
+
+`scripts/deploy.mjs` does the upload with the `basic-ftp` library, pinned to an exact version because it receives the password. We first used the ready-made FTP-Deploy-Action. On a first upload it asks the server for a record file that does not exist yet, and its older copy of the library then drops the connection. We saw the same failure on a local test server, where the script works.
+
+The script uploads and replaces files, and never deletes any. After removing a file from `site/`, also delete it in Hostinger's File Manager.
