@@ -22,6 +22,5 @@ Online payment, customer accounts, event dates and stock. These belong to the or
 
 ## Open questions
 
-- Where should orders arrive: a WhatsApp number (as built), or the HubSpot form that `legacy-site/` used?
 - Should packs show a price?
 - Final wording for What we stand for, About us and Our journey. The current text is a placeholder.

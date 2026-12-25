@@ -4,5 +4,5 @@ window.OM_CONFIG = {
   gaMeasurementId: '',
   // WhatsApp number that receives orders: country code and digits only, for example '9198XXXXXXXX'.
   // While empty, the order form shows a preview of the message and sends nothing.
-  orderWhatsApp: '',
+  orderWhatsApp: '919220599225',
 };
