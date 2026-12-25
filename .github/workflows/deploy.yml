@@ -1,23 +1,41 @@
-name: Deploy Ookhal Musal to Hostinger
+name: Deploy to Hostinger
 
+# Publishes site/ to ookhalmusal.com.
+# Runs on every change to main once the repository variable DEPLOY_ENABLED is 'true', or by hand from the Actions tab.
+# Setup steps: specs/002-hosting-and-domain/design.md
 on:
   push:
-    branches:
-      - main  # Change to 'master' if your default branch is master
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
 
 jobs:
-  web-deploy:
-    name: Deploy via FTP
+  deploy:
+    name: Upload site
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: 🚚 Checkout code
-        uses: actions/checkout@v4
-
-      - name: 📂 Sync files to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:launch
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Upload over encrypted FTP
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: public_html/   # Path to your website root in Hostinger
-          dangerous-clean-slate: false
+          protocol: ftps
+          local-dir: site/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
