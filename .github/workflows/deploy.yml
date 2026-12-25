@@ -1,7 +1,7 @@
 name: Deploy to Hostinger
 
-# Publishes site/ to ookhalmusal.com.
-# Runs on every change to main once the repository variable DEPLOY_ENABLED is 'true', or by hand from the Actions tab.
+# Every change to main is checked again. It is then published to ookhalmusal.com if the repository
+# variable DEPLOY_ENABLED is 'true', or if someone starts this by hand from the Actions tab.
 # Setup steps: specs/002-hosting-and-domain/design.md
 on:
   push:
@@ -15,8 +15,13 @@ concurrency:
   group: deploy
 
 jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+
   deploy:
     name: Upload site
+    needs: checks
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -25,11 +30,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
       - run: npm run check:launch
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
       - name: Upload over encrypted FTP
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
@@ -39,3 +40,5 @@ jobs:
           protocol: ftps
           local-dir: site/
           server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+      - name: Check the live site
+        run: npm run check:live

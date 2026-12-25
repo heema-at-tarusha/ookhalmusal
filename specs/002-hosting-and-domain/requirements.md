@@ -23,5 +23,5 @@ Anyone who types ookhalmusal.com sees the landing page, and an approved change o
 
 ## Open questions
 
-- Which host? Hostinger is recommended.
 - Is there already a Hostinger hosting plan, or only the domain?
+- Does anyone use email on the domain yet?

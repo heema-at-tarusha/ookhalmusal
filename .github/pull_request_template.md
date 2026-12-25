@@ -2,6 +2,6 @@
 
 ## Spec and tasks
 
-Spec: `specs/`
+Spec: `specs/NNN-short-name/` (required when `site/` changes)
 
 ## Checked

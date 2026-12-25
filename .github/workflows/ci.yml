@@ -1,16 +1,38 @@
 name: Checks
 
+# Runs on pull requests, and again from deploy.yml before publishing (specs/004-release-checks).
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  checks:
-    name: Specs, links and browser tests
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:checks
+      - if: github.event_name == 'pull_request'
+        run: npm run check:pr -- "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+
+  browser:
+    name: Browser tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -20,6 +42,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm test

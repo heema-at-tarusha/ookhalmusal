@@ -2,14 +2,21 @@
   "name": "ookhalmusal",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22.22"
+  },
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && html-validate \"site/**/*.html\"",
     "check:launch": "node scripts/check.mjs --launch",
+    "check:pr": "node scripts/check-pr.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "test": "playwright test",
+    "test:checks": "node --test scripts/checks.test.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "html-validate": "11.30.0"
   }
 }
