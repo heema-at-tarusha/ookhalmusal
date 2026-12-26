@@ -48,4 +48,6 @@ FTP details live only in GitHub Actions secrets. The upload uses encrypted FTP (
 
 `scripts/deploy.mjs` does the upload with the `basic-ftp` library, pinned to an exact version because it receives the password. We first used the ready-made FTP-Deploy-Action. On a first upload it asks the server for a record file that does not exist yet, and its older copy of the library then drops the connection. We saw the same failure on a local test server, where the script works.
 
+On 25 and 26 December 2026, something copied the whole repository into `public_html` after each push, which left no page at the main address. The `.htaccess` in the top folder of the repository is a safety net for that. It serves `site/` and answers "not found" for everything else. A copied push goes live without the checks, so the copying still has to be turned off (T11).
+
 The script uploads and replaces files, and never deletes any. After removing a file from `site/`, also delete it in Hostinger's File Manager.
