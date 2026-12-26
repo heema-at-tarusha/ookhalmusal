@@ -13,6 +13,7 @@
     "deploy": "node scripts/deploy.mjs",
     "test": "playwright test",
     "test:checks": "node --test scripts/checks.test.mjs",
+    "stamp": "node scripts/stamp.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {

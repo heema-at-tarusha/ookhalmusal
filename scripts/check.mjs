@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stampLinks } from './fingerprint.mjs';
 
 const rootArg = process.argv.find((arg) => arg.startsWith('--root='))?.slice('--root='.length);
 const root = rootArg ?? fileURLToPath(new URL('..', import.meta.url));
@@ -44,6 +45,7 @@ for (const file of siteFiles) {
   siteBytes += statSync(join(root, file)).size;
   if (!file.endsWith('.html')) continue;
   const html = read(file);
+  if (stampLinks(html, join(root, 'site')) !== html) problems.push(`${file}: a linked file changed. Run npm run stamp`);
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|tel:|data:)/.test(url)) continue;
     if (url.startsWith('#')) {

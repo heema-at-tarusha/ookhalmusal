@@ -22,6 +22,7 @@ Before and after a change goes live:
 - **R9** After publishing, the live site is compared with that version. A mismatch shows as a failed run.
 - **R10** A bad release can be undone from GitHub.
 - **R11** Each check is itself tested, so that a check that stops working is noticed.
+- **R12** Someone who has visited before gets the new styling, code and photos together with the new page.
 
 ## Out of scope
 

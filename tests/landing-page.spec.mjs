@@ -6,7 +6,7 @@ const config = (settings) => ({
 });
 
 async function open(page, settings = {}) {
-  await page.route('**/assets/js/config.js', (route) => route.fulfill(config(settings)));
+  await page.route('**/assets/js/config.js?*', (route) => route.fulfill(config(settings)));
   // Outside services are stubbed so that tests never send real traffic.
   const outside = [];
   await page.route(/^https:\/\//, (route) => {

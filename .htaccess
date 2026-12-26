@@ -1,0 +1,6 @@
+# Safety net (specs/002-hosting-and-domain, R7). If the host is ever given the whole repository instead of site/,
+# visitors still get the site, and nothing else in the repository can be opened. deploy.mjs replaces this file.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.ookhalmusal\.com$ [NC]
+RewriteRule ^ https://ookhalmusal.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^(?!site/)(.*)$ site/$1 [L]

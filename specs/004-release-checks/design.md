@@ -9,7 +9,7 @@ main         -> Validate + Browser tests -> launch check -> upload -> live check
 
 | Check | Command | What it covers |
 | --- | --- | --- |
-| Specs, links, weight, settings, secrets, HTML | `npm run check` | R1, R3, R6 |
+| Specs, links, weight, fingerprints, settings, secrets, HTML | `npm run check` | R1, R3, R6, R12 |
 | Tests of the checks | `npm run test:checks` | R11 |
 | Pull request names its spec | `npm run check:pr` | R2 |
 | Browser and accessibility tests | `npm test` | R4, R5 |
@@ -26,6 +26,10 @@ The rule that blocks merging is a repository setting, so only the repository own
 2. Choose `.github/rulesets/main.json` from this repository, then Create.
 
 It requires a pull request and the checks "Validate" and "Browser tests", and blocks deleting `main` or rewriting its history. It does not require an approval from a second person. To add that, set required approvals to 1.
+
+## Files that browsers keep
+
+Hostinger tells browsers to keep styling, code and photos for seven days, but not the page. After the release of 26 December 2026, returning visitors got the new page with the old styling and order code. Each link in the page now carries a fingerprint of its file, such as `site.css?v=1a2b3c4d`, so a changed file has a new address. Run `npm run stamp` after changing anything in `site/assets/`. `npm run check` fails if a fingerprint is out of date.
 
 ## Undoing a release
 

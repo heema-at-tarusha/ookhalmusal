@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { stampLinks } from './fingerprint.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const copies = [];
@@ -40,7 +41,9 @@ const breaks = {
   'a task for a requirement that does not exist': [/001-landing-page: R98 is used/, (copy) =>
     edit(copy, 'specs/001-landing-page/tasks.md', (text) => text + '\n- [ ] **T99** Step (R98)\n')],
   'a broken link': [/missing\.jpg does not exist/, (copy) =>
-    edit(copy, 'site/index.html', (text) => text.replace('assets/img/haldi.jpg', 'assets/img/missing.jpg'))],
+    edit(copy, 'site/index.html', (text) => text.replace(/assets\/img\/haldi\.jpg[^"]*/, 'assets/img/missing.jpg'))],
+  'a changed file whose link was not updated': [/Run npm run stamp/, (copy) =>
+    edit(copy, 'site/assets/css/site.css', (text) => text + '\n')],
   'a huge image': [/huge\.jpg is over 300 KB/, (copy) => writeFileSync(join(copy, 'site/assets/img/huge.jpg'), Buffer.alloc(301 * 1024))],
   'a site that is too heavy': [/over the 2 MB limit/, (copy) => writeFileSync(join(copy, 'site/video.bin'), Buffer.alloc(2 * 1024 * 1024))],
   'a badly formed setting': [/orderWhatsApp is not in the right format/, (copy) =>
@@ -68,6 +71,7 @@ test('launch check blocks the draft line and empty settings, and passes without 
 
   edit(copy, 'site/index.html', (text) => text.replace('<meta name="robots" content="noindex">\n', ''));
   edit(copy, 'site/assets/js/config.js', (text) => text.replace("gaMeasurementId: ''", "gaMeasurementId: 'G-TEST000000'").replace("orderWhatsApp: ''", "orderWhatsApp: '910000000000'"));
+  edit(copy, 'site/index.html', (text) => stampLinks(text, join(copy, 'site')));
   assert.deepEqual(run('check.mjs', [`--root=${copy}`, '--launch']), { status: 0, output: 'Ready to launch.\n' });
 });
 

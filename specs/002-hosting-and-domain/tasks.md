@@ -9,3 +9,5 @@
 - [ ] **T7** Set `DEPLOY_ENABLED`, deploy, and run the checks in `measurement.md` (R1 to R6)
 - [x] **T8** Redirect `www` to the main address with `site/.htaccess` (R1)
 - [x] **T9** Replace the upload action, which lost its connection to Hostinger, with `scripts/deploy.mjs` (R3, R7)
+- [x] **T10** Keep the site up, and the rest of the repository closed, if the whole repository is copied to the server (R1, R7)
+- [ ] **T11** Find and turn off what copies the whole repository to `public_html` after each push (R4, R5, R7). Owner: Heema
